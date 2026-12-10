@@ -1,0 +1,1171 @@
+/*hele site*/
+
+body {
+    margin: 0;
+    background-color: #FAF8F5;
+    font-family: Arial, sans-serif;
+    color: #1F2933;
+}
+
+
+/*navbar*/
+
+nav {
+    background-color: #F2EDE7;
+    padding: 25px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+nav a {
+    color: #1F2933;
+    text-decoration: none;
+    font-size: 18px;
+
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: #8A4357;
+}
+
+nav a.active {
+    color: #8A4357;
+    border-bottom: 2px solid #8A4357;
+}
+
+
+/*algemene tekst*/
+
+h1,
+h2,
+h3,
+p {
+    color: #1F2933;
+}
+
+p {
+    line-height: 1.6;
+}
+
+
+/*main*/
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+/*header project*/
+
+.project-header {
+    margin: 0;
+    padding: 70px 10%;
+
+    background-color: #F4DEDF;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    text-align: left;
+}
+
+.project-header-text {
+    max-width: 600px;
+}
+
+.project-label {
+    color: #8A4357;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin: 0 0 15px 0;
+}
+
+.project-header h1 {
+    font-size: 52px;
+    margin: 0 0 20px 0;
+}
+
+.project-description {
+    max-width: 550px;
+    margin: 0;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/*project filter*/
+
+.project-filter {
+    max-width: 900px;
+    margin: 40px auto 0;
+
+    display: flex;
+    gap: 15px;
+}
+
+.project-filter button {
+    background-color: #FFFFFF;
+    color: #1F2933;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.project-filter button:hover {
+    background-color: #F4DEDF;
+    color: #8A4357;
+}
+
+.project-filter button.active-filter {
+    background-color: #8A4357;
+    color: #FFFFFF;
+}
+
+
+/*project studiejaren*/
+
+.project-year {
+    background-color: transparent;
+
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0;
+}
+
+.project-year h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+
+/*project grid*/
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+    /*zorgt ervoor dat kaart ernaast niet meegaat als project opent*/
+    align-items: start;
+}
+
+
+/*project kaart*/
+
+.project-year article {
+    background-color: #FFFFFF;
+    padding: 25px;
+    overflow-wrap: anywhere;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    transition: 0.2s;
+}
+
+.project-year article:hover {
+    background-color: #FFFFFF;
+}
+
+
+/*project knop*/
+
+.project-toggle {
+    width: 100%;
+    padding: 25px;
+
+    background-color: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    text-align: left;
+}
+
+
+/*H3 binnen project knop*/
+
+.project-toggle h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/*pijltje*/
+
+.project-toggle::after {
+    content: "›";
+
+    display: inline-block;
+
+    font-size: 30px;
+    font-weight: normal;
+
+    margin-left: 15px;
+
+    transition: transform 0.2s;
+}
+
+
+/*pijltje draait wanneer project open is*/
+
+.project-toggle.open::after {
+    transform: rotate(90deg);
+}
+
+
+/*project inhoud*/
+
+.project-content {
+    padding: 0 25px 25px 25px;
+}
+
+.verborgen {
+    display: none;
+}
+
+.project-content p {
+    line-height: 1.6;
+}
+
+.techniques {
+    margin-top: 25px;
+}
+
+
+/*whoami page*/
+
+.whoami-main {
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 70px 30px;
+}
+
+
+/*whoami intro en fotoje*/
+
+.whoami-header {
+    padding: 0;
+    margin-bottom: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 60px;
+
+    text-align: left;
+}
+
+.whoami-header-text {
+    flex: 1;
+}
+
+
+/*STUDENT • DEVELOPER • LEARNER*/
+
+.whoami-label {
+    color: #8A4357;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin: 0 0 15px 0;
+}
+
+
+/*Hiii, ik ben Lola stukje*/
+
+.whoami-header h1 {
+    font-size: 55px;
+
+    margin: 0 0 20px 0;
+}
+
+
+/*introtekst*/
+
+.whoami-intro {
+    max-width: 550px;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/*fototje*/
+
+.whoami-image {
+    width: 280px;
+
+    flex-shrink: 0;
+}
+
+.whoami-image img {
+    width: 100%;
+    height: 350px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+}
+
+
+/*over mij*/
+
+.about-section {
+    background-color: transparent;
+
+    padding: 0;
+    margin-bottom: 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 80px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 32px;
+
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.7;
+}
+
+
+/*whoami infovakje*/
+
+.about-card {
+    width: 230px;
+
+    background-color: #F4DEDF;
+
+    padding: 25px;
+
+    border-radius: 15px;
+}
+
+.about-card dl {
+    margin: 0;
+}
+
+.about-card dt {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.about-card dt:first-child {
+    margin-top: 0;
+}
+
+.about-card dd {
+    margin: 5px 0 0 0;
+}
+
+
+/*weer API*/
+
+.weather-info {
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #C9C1BA;
+}
+
+.weather-info dt {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.weather-info #api-data {
+    margin-top: 5px;
+
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.weather-info #api-data p {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: normal;
+}
+
+
+/*scheidinglijn*/
+
+.whoami-main hr {
+    border: none;
+
+    border-top: 1px solid #C9C1BA;
+
+    margin: 60px 0;
+}
+
+
+/*study en vaardigheden*/
+
+.study-skills {
+    background-color: transparent;
+
+    padding: 0;
+
+    display: flex;
+
+    gap: 100px;
+}
+
+.study,
+.skills {
+    flex: 1;
+}
+
+.study h2,
+.skills h2 {
+    font-size: 28px;
+
+    margin-bottom: 20px;
+}
+
+.study p {
+    line-height: 1.7;
+}
+
+.skills ul {
+    padding-left: 20px;
+
+    line-height: 2;
+}
+
+
+/*blog header*/
+
+.blog-header {
+    margin: 0;
+    padding: 70px 10%;
+
+    background-color: #F4DEDF;
+
+    text-align: left;
+}
+
+.blog-header-text {
+    max-width: 600px;
+}
+
+.blog-label {
+    color: #8A4357;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin: 0 0 15px 0;
+}
+
+.blog-header h1 {
+    font-size: 52px;
+
+    margin: 0 0 20px 0;
+}
+
+.blog-description {
+    max-width: 550px;
+
+    margin: 0;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/*overzicht van blog*/
+
+.blog-section {
+    max-width: 900px;
+
+    margin: 60px auto;
+}
+
+.blog-section h2 {
+    font-size: 30px;
+
+    margin-bottom: 25px;
+}
+
+.blog-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.blog-card {
+    background-color: #FFFFFF;
+
+    min-height: 180px;
+    overflow-wrap: anywhere;
+
+    padding: 25px;
+
+    border-radius: 12px;
+}
+
+.blog-card h3 {
+    font-size: 22px;
+
+    margin: 0;
+}
+
+
+/*footer*/
+
+footer {
+    background-color: #F2EDE7;
+
+    padding: 25px;
+
+    text-align: center;
+
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+
+    color: #1F2933;
+}
+
+
+/*tablet, max 768PX*/
+
+@media (max-width: 768px) {
+
+    /*projecten*/
+
+    .project-header {
+        padding: 50px 30px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*whoami*/
+
+    .whoami-header {
+        gap: 40px;
+    }
+
+    .whoami-image {
+        width: 230px;
+    }
+
+    .whoami-image img {
+        height: 300px;
+    }
+
+    .about-section {
+        gap: 40px;
+    }
+
+    .study-skills {
+        gap: 50px;
+    }
+
+
+    /*blog*/
+
+    .blog-header {
+        padding: 50px 30px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/*contact page*/
+
+.contact-section {
+    max-width: 700px;
+    margin: 60px auto;
+}
+
+.contact-section h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.contact-section > p {
+    margin-bottom: 35px;
+}
+
+
+/*contact formulier*/
+
+#contact-form fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+#contact-form legend {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    border: 1px solid #C9C1BA;
+    border-radius: 8px;
+
+    background-color: #FFFFFF;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+
+/*foutmeldingen*/
+
+.foutmelding {
+    color: #B42318;
+    font-size: 14px;
+    margin: 6px 0 0 0;
+}
+
+
+/*ongeldig veld*/
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: #B42318;
+}
+
+
+/*versturen knop*/
+
+#contact-form button {
+    background-color: #8A4357;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 22px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#contact-form button:hover {
+    background-color: #6F3546;
+}
+
+
+/*succesmelding*/
+
+#succesmelding {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+
+/*tel, max 480PX*/
+
+@media (max-width: 480px) {
+
+    /*navbar*/
+
+    nav {
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    nav a {
+        font-size: 15px;
+    }
+
+
+    /*main*/
+
+    main {
+        padding: 20px;
+    }
+
+
+    /*projecten*/
+
+    .project-header {
+        padding: 45px 25px;
+
+        display: block;
+    }
+
+    .project-header h1 {
+        font-size: 40px;
+    }
+
+    .project-description {
+        font-size: 16px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-year {
+        margin: 40px auto;
+    }
+
+    .project-filter {
+        flex-wrap: wrap;
+    }
+
+
+    /*whoami*/
+
+    .whoami-main {
+        padding: 50px 25px;
+    }
+
+    .whoami-header {
+        display: block;
+
+        margin-bottom: 60px;
+    }
+
+    .whoami-header h1 {
+        font-size: 42px;
+    }
+
+    .whoami-image {
+        width: 100%;
+        max-width: 280px;
+
+        margin-top: 30px;
+    }
+
+    .whoami-image img {
+        height: 350px;
+    }
+
+
+    /*over mij*/
+
+    .about-section {
+        display: block;
+    }
+
+    .about-card {
+        width: auto;
+
+        margin-top: 30px;
+    }
+
+
+    /*study en vaardigheden*/
+
+    .study-skills {
+        display: block;
+    }
+
+    .study {
+        margin-bottom: 50px;
+    }
+
+
+    /*blog*/
+
+    .blog-header {
+        padding: 45px 25px;
+    }
+
+    .blog-header h1 {
+        font-size: 40px;
+    }
+
+    .blog-description {
+        font-size: 16px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* login en registratie */
+
+.auth-main {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 460px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #e5dfd6;
+    border-radius: 12px;
+}
+
+/* titel */
+
+.auth-main h1 {
+    font-size: 32px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.auth-main > p {
+    text-align: center;
+    color: #625c55;
+}
+
+/* formulier */
+
+.auth-main form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.auth-main label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.auth-main input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 1px solid #c9c1b7;
+    border-radius: 6px;
+    background-color: #faf9f7;
+    margin-bottom: 8px;
+}
+
+.auth-main input:focus {
+    outline: 2px solid #8b7967;
+    outline-offset: 2px;
+}
+
+/* knop */
+
+.auth-main button {
+    width: 100%;
+    padding: 13px;
+    background-color: #51483f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-main button:hover {
+    background-color: #6b5d50;
+}
+
+.auth-main button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* uitleg en links */
+
+.auth-main form p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.auth-main a {
+    color: #51483f;
+    font-weight: 600;
+}
+
+.auth-main > p:last-child {
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+/* foutmelding */
+
+.auth-main [role="alert"] {
+    background-color: #fce8e8;
+    color: #9c2525;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* succesmelding */
+
+.auth-main [role="status"] {
+    background-color: #e8f3e8;
+    color: #28643a;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* kleinere schermen */
+
+@media (max-width: 600px) {
+    .auth-main {
+        margin: 30px auto;
+        padding: 24px;
+    }
+}
+
+/* navigatie authenticatie */
+
+nav {
+    flex-wrap: wrap;
+}
+
+.logout-button {
+    background-color: #51483f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #6b5d50;
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-user {
+    text-align: center;
+    font-size: 14px;
+    color: #625c55;
+    margin: 0;
+    padding: 0 16px 16px;
+}
+
+.auth-user[role="alert"] {
+    color: #9c2525;
+}
+
+/*project- en blogkaarten*/
+.project-card h3 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.project-card a,
+.blog-card a {
+    color: #8A4357;
+    font-weight: 600;
+}
+
+.project-card a:hover,
+.blog-card a:hover {
+    color: #6F3546;
+}
+
+/*beheerknoppen*/
+.project-year button,
+.blog-section button {
+    background-color: #51483f;
+    color: #ffffff;
+    border: 1px solid #51483f;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.project-year > button,
+.blog-section > button {
+    margin-bottom: 25px;
+}
+
+.project-year button:hover:not(:disabled),
+.blog-section button:hover:not(:disabled) {
+    background-color: #6b5d50;
+}
+
+.project-year button:disabled,
+.blog-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/*projectformulier*/
+.project-form {
+    box-sizing: border-box;
+    max-width: 650px;
+    background-color: #ffffff;
+    border: 1px solid #e5dfd6;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 0 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-form label {
+    font-weight: 600;
+}
+
+.project-form input,
+.project-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    color: #1F2933;
+    border: 1px solid #c9c1b7;
+    border-radius: 6px;
+    background-color: #faf9f7;
+    margin-bottom: 8px;
+}
+
+.project-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.project-form input:focus,
+.project-form textarea:focus {
+    outline: 2px solid #8b7967;
+    outline-offset: 2px;
+}
+
+.project-form button[type="button"] {
+    background-color: #ffffff;
+    color: #51483f;
+}
+
+.project-form button[type="button"]:hover:not(:disabled) {
+    background-color: #F2EDE7;
+}
+
+/*meldingen bij beheeracties*/
+.project-year [role="alert"],
+.blog-section [role="alert"] {
+    background-color: #fce8e8;
+    color: #9c2525;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.project-year .action-success,
+.blog-section .action-success {
+    background-color: #e8f3e8;
+    color: #28643a;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+@media (max-width: 480px) {
+    .project-form {
+        padding: 20px;
+    }
+}
+
+/*beheerknoppen naast elkaar*/
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/*rode verwijderknop*/
+.project-actions button.delete-button {
+    background-color: #a33b3b;
+    color: white;
+    border: 1px solid #a33b3b;
+}
+
+/*hover van de verwijderknop*/
+.project-actions button.delete-button:hover {
+    background-color: #842e2e;
+}
+/*ruimte tussen de beheerknoppen*/
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/*rode verwijderknop*/
+.action-buttons .delete-button {
+    background-color: #b94a48;
+    color: white;
+}
+
+/*hover van de verwijderknop*/
+.action-buttons .delete-button:hover {
+    background-color: #963b39;
+}

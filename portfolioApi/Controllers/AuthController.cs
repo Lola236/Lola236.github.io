@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using portfolioApi.Models;
 using portfolioApi.DTOs;
 
@@ -25,7 +26,7 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
-        //maakt een nieuwe gebruiker aan!
+        //maakt een nieuwe gebruiker aan
         var user = new User
         {
             UserName = dto.Email,
@@ -42,7 +43,7 @@ public class AuthController : ControllerBase
             return BadRequest(result.Errors);
         }
 
-        //geeft de gebruiker de rol gast!!
+        //geeft de gebruiker de rol gast
         var roleResult = await _userManager.AddToRoleAsync(
             user, "Gast");
 
@@ -88,5 +89,46 @@ public class AuthController : ControllerBase
 
         //login succesvol
         return Ok("Login gelukt");
+    }
+
+    //haalt de ingelogde gebruiker op
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<IActionResult> Me()
+    {
+        //haalt de huidige gebruiker op via identity
+        var user = await _userManager.GetUserAsync(User);
+
+        //controleert of de gebruiker bestaat
+        if (user == null)
+        {
+            return Unauthorized();
+        }
+
+        //haalt de rollen van de gebruiker op
+        var roles = await _userManager.GetRolesAsync(user);
+
+        //geeft email en rollen terug
+        return Ok(new
+        {
+            email = user.Email,
+            roles = roles
+        });
+    }
+
+    //laat de gebruiker uitloggen
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        //gebruikt het identity-cookie schema
+        _signInManager.AuthenticationScheme =
+            IdentityConstants.ApplicationScheme;
+
+        //meldt de gebruiker af
+        await _signInManager.SignOutAsync();
+
+        //uitloggen succesvol
+        return Ok("Uitloggen gelukt");
     }
 }
