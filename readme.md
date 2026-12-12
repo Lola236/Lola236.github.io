@@ -184,3 +184,35 @@ Mijn resultaten:
 - Line coverage: 95,09%.
 - Branch coverage: 80,56%.
 - Geslaagde testen: 67 van 67.
+
+Voor opdracht 5 heb ik mijn bestaande site omgezet naar een react app met vite. Ik heb de frontend gekoppeld aan mijn bestaande asp.net core web apo en sql sever db. Met react router kan ik tussen de verschillende pages navigeren zonder de volledige website opnieuw te laden.
+
+Projecten en blogposts worden opgehaald uit de db via de api. Gebruikers kunnen zich registreren, inloggen en uitloggen. Gebruikers met de rol editor of admin kunnen daarnaast projecten en blogposts toevoegen, wijzigen en verwijderen vanuit react frontend.
+
+frontendtechnologieën die ik heb gebruikt
+- react
+- javaScript
+- jsx
+- vite
+- eact router
+- html en css
+- node.js en npm
+- fetch api
+
+Frontendstructuur
+Ik heb mijn frontend verdeeld over verschillende mappen en bestanden:
+- components: bevat herbruikbare componenten, zoals de navbar, footer en formulieren.
+- pages: bevat de verschillende pagina's van mijn portfoliosite.
+- api: bevat de functies waarmee react verzoeken naar de api verstuurt.
+- auth: bevat de authenticatiecontext waarmee de aanmeldstatus en gebruikersrechten centraal worden bijgehouden.
+- public: bevat statische bestanden, zoals afbeeldingen.
+- main.jsx: start de react.
+- App.jsx: bepaalt welke componenten en pages worden getoond met react router.
+- index.css: bevat de algemene styling van mijn site.
+- vite.config.js: bevat de configuratie van vite en de proxy voor de api koppeling.
+
+React router
+Ik gebruik react router om tussen verschillende pages te navigeren zonder de volledige website opnieuw te laden. Voor projecten en blogposts heb ik overzichtspagina's en detailpagina's gemaakt. Met useParams haal ik de id uit de url op, zodat de juiste gegevens via de api kunnen worden opgehaald.
+
+React componenten
+Ik gebruik herbruikbare componenten, props en state om mijn code overzichtelijk te houden. De formulieren voor het toevoegen en wijzigen van projecten en blogposts worden hergebruikt. Met useState houd ik gegevens, invoervelden en meldingen bij. Met useEffect haal ik gegevens op wanneer een pagina wordt geopend of wanneer de id verandert.
