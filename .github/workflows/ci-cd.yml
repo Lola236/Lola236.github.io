@@ -47,6 +47,10 @@ jobs:
       - name: Install EF Core
         run: dotnet tool install --global dotnet-ef --version "10.*"
 
+      #haalt benodigde NuGet-packages op
+      - name: Restore dependencies
+        run: dotnet restore
+
       #maakt testdatabase en tabellen aan
       - name: Apply migrations
         run: dotnet ef database update --project portfolioApi --connection "$TEST_CONNECTION_STRING"
