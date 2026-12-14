@@ -26,7 +26,8 @@ public class AuthTests
             new WebApplicationFactoryClientOptions
             {
                 BaseAddress = new Uri("https://localhost"),
-                AllowAutoRedirect = false
+                AllowAutoRedirect = false,
+                HandleCookies = true
             });
 
         //maakt een tijdelijke scope aan
@@ -48,7 +49,8 @@ public class AuthTests
             //Act
 
             //registreert de gebruiker via de API
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //Assert
@@ -88,7 +90,8 @@ public class AuthTests
             new WebApplicationFactoryClientOptions
             {
                 BaseAddress = new Uri("https://localhost"),
-                AllowAutoRedirect = false
+                AllowAutoRedirect = false,
+                HandleCookies = true
             });
 
         //maakt een tijdelijke scope aan
@@ -110,7 +113,8 @@ public class AuthTests
             //Act
 
             //probeert de gebruiker te registreren
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //Assert
@@ -151,7 +155,8 @@ public class AuthTests
             new WebApplicationFactoryClientOptions
             {
                 BaseAddress = new Uri("https://localhost"),
-                AllowAutoRedirect = false
+                AllowAutoRedirect = false,
+                HandleCookies = true
             });
 
         //maakt een tijdelijke scope aan
@@ -173,7 +178,8 @@ public class AuthTests
             //Act
 
             //registreert een nieuwe gebruiker
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //Assert
@@ -241,7 +247,8 @@ public class AuthTests
         try
         {
             //registreert eerst een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -252,7 +259,8 @@ public class AuthTests
             //Act
 
             //logt in met de juiste gegevens
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", account);
 
             //Assert
@@ -305,7 +313,8 @@ public class AuthTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -316,7 +325,8 @@ public class AuthTests
             //Act
 
             //logt in met de juiste gegevens
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", account);
 
             //Assert
@@ -386,7 +396,8 @@ public class AuthTests
         try
         {
             //registreert eerst een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -397,7 +408,8 @@ public class AuthTests
             //Act
 
             //probeert in te loggen met het verkeerde wachtwoord
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", wrongAccount);
 
             //Assert

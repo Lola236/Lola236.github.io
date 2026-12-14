@@ -1,17 +1,38 @@
 //basisadres van de api
 const API_URL = '/api';
 
+//haalt een csrf-token op bij de backend
+async function getCsrfToken() {
+    const data = await apiRequest('/auth/csrf', {
+        method: 'GET',
+        cache: 'no-store'
+    });
+
+    return data.token;
+}
+
 //algemene functie voor api-verzoeken
 export async function apiRequest(path, options = {}) {
+
+    //bepaalt de http-methode van het verzoek
+    const method = (options.method || 'GET').toUpperCase();
+
+    //stelt de headers van het verzoek in
+    const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers
+    };
+
+    //voegt een csrf-token toe bij schrijfverzoeken
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+        headers['X-CSRF-TOKEN'] = await getCsrfToken();
+    }
 
     //stuurt een verzoek naar de api
     const response = await fetch(`${API_URL}${path}`, {
         ...options,
         credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        },
+        headers: headers,
         body: options.body === undefined
             ? undefined
             : JSON.stringify(options.body)
