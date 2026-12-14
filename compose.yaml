@@ -1,5 +1,5 @@
 services:
-  # SQL Server-database
+  #sql sever db
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
@@ -17,7 +17,7 @@ services:
       retries: 15
       start_period: 30s
 
-  # ASP.NET Core-backend
+  #ASP.NETCore backend
   api:
     image: portfolio-api:les11
     build:
@@ -31,7 +31,7 @@ services:
       db:
         condition: service_healthy
 
-  # React-frontend
+  #react frontend
   web:
     image: portfolio-web:les11
     build:
@@ -42,6 +42,6 @@ services:
     depends_on:
       - api
 
-# Bewaart de databasegegevens
+#bewaart databasegegevens
 volumes:
   portfolio-data:

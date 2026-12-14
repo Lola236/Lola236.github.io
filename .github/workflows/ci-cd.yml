@@ -1,6 +1,6 @@
 name: CI/CD Portfolio
 
-# Bepaalt wanneer de workflow wordt gestart
+#bepaalt wnnr de workflow wordt gestart
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
 
-    # Maakt een tijdelijke SQL Server aan voor de testen
+    #maakt een tijdelijke sql server aan voor testen
     services:
       db:
         image: mcr.microsoft.com/mssql/server:2022-latest
@@ -28,45 +28,45 @@ jobs:
           --health-retries 15
           --health-start-period 30s
 
-    # Stelt de connectionstring voor de testdatabase in
+    #stelt de connectionstring voor testdatabase in
     env:
       TEST_CONNECTION_STRING: "Server=tcp:127.0.0.1,1433;Database=PortfolioTestDb;User Id=sa;Password=${{ secrets.TEST_DB_PASSWORD }};TrustServerCertificate=True;"
 
     steps:
-      # Haalt de repository op
+      #haalt repo op
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Installeert .NET
+      #installeert .NET
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
 
-      # Installeert Entity Framework CLI
+      #installeert Entity Framework CLI
       - name: Install EF Core
         run: dotnet tool install --global dotnet-ef --version "10.*"
 
-      # Maakt de testdatabase en tabellen aan
+      #maakt testdatabase en tabellen aan
       - name: Apply migrations
         run: dotnet ef database update --project portfolioApi --connection "$TEST_CONNECTION_STRING"
 
-      # Voert de bestaande backendtesten uit
+      #voert bestaande backendtesten uit
       - name: Backend tests
         run: dotnet test
 
-      # Installeert Node.js
+      #installeert Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      # Installeert de frontend dependencies
+      #installeert frontend dependencies
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
 
-      # Bouwt de React-productieversie
+      #bouwt de react productieversie
       - name: Frontend build
         working-directory: frontend
         run: npm run build
