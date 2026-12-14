@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 //importeert link van react router
 import { Link } from 'react-router-dom';
 
-//importeert de api-functies
+//importeert de api functies
 import { getProjects, createProject } from '../api/projects.js';
 
 //importeert de authenticatiecontext
@@ -13,7 +13,7 @@ import { useAuth } from '../auth/authcontext.jsx';
 //importeert het projectformulier
 import ProjectForm from '../components/projectform.jsx';
 
-//pagina met overzicht van mijn projecten
+//page met overzicht van mijn projecten
 export default function Projects() {
 
     //controleert of de gebruiker mag schrijven
@@ -40,23 +40,30 @@ export default function Projects() {
     //bewaart fouten bij beheeracties
     const [actionError, setActionError] = useState('');
 
-    //haalt projecten op wanneer de pagina wordt geopend
+    //haalt projecten op wnnr de page wordt geopend
     useEffect(() => {
 
+        //maakt het mogelijk om api verzoek te annuleren
         const controller = new AbortController();
 
+        //asynchrone functie om projecten op te halen
         async function loadProjects() {
             try {
+                //haalt alle projecten op via api
                 const data = await getProjects(controller.signal);
 
+                //controleert of het verzoek niet is geannuleerd
                 if (!controller.signal.aborted) {
+                    //slaat de opgehaalde projecten op in de state
                     setProjects(data);
                 }
             } catch {
+                //toont een foutmelding als het ophalen mislukt
                 if (!controller.signal.aborted) {
                     setError('Projecten ophalen is mislukt.');
                 }
             } finally {
+                //stopt de laadstatus wanneer het verzoek klaar is
                 if (!controller.signal.aborted) {
                     setLoading(false);
                 }
@@ -73,28 +80,35 @@ export default function Projects() {
     //voegt een nieuw project toe
     async function handleCreate(project) {
 
+        //wist eerdere fout en succesmeldingen
         setActionError('');
         setSuccess('');
+        //geeft aan dat het opslaan bezig is
         setSaving(true);
 
         try {
-            //slaat het project op via de api
+            //slaat het project op via post verzoek naar api
             await createProject(project);
 
+            //sluit formulier en toont een succesmelding
             setShowForm(false);
             setSuccess('Project succesvol toegevoegd.');
 
             //haalt de bijgewerkte projecten op
             try {
                 const data = await getProjects();
+                //werkt projectenoverzicht bij
                 setProjects(data);
+                //wist de eerdere foutmelding
                 setError('');
             } catch {
+                //toont foutmelding als het overzicht niet kan worden bijgewerkt
                 setError('Project is opgeslagen, maar het overzicht kon niet worden bijgewerkt. Ververs de pagina.');
             }
 
         } catch (error) {
 
+            //controleert de statuscode en toont de bijbehorende foutmelding
             if (error.status === 401) {
                 setActionError('Je moet ingelogd zijn om een project toe te voegen.');
             } else if (error.status === 403) {
@@ -106,6 +120,7 @@ export default function Projects() {
             }
 
         } finally {
+            //stopt de opslagstatus, ook als het opslaan mislukt
             setSaving(false);
         }
     }

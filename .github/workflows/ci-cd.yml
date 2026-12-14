@@ -1,0 +1,72 @@
+name: CI/CD Portfolio
+
+#bepaalt wnnr de workflow wordt gestart
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    #maakt een tijdelijke sql server aan voor testen
+    services:
+      db:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: ${{ secrets.TEST_DB_PASSWORD }}
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 15
+          --health-start-period 30s
+
+    #stelt de connectionstring voor testdatabase in
+    env:
+      TEST_CONNECTION_STRING: "Server=tcp:127.0.0.1,1433;Database=PortfolioTestDb;User Id=sa;Password=${{ secrets.TEST_DB_PASSWORD }};TrustServerCertificate=True;"
+
+    steps:
+      #haalt repo op
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      #installeert .NET
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      #installeert Entity Framework CLI
+      - name: Install EF Core
+        run: dotnet tool install --global dotnet-ef --version "10.*"
+
+      #maakt testdatabase en tabellen aan
+      - name: Apply migrations
+        run: dotnet ef database update --project portfolioApi --connection "$TEST_CONNECTION_STRING"
+
+      #voert bestaande backendtesten uit
+      - name: Backend tests
+        run: dotnet test
+
+      #installeert Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      #installeert frontend dependencies
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      #bouwt de react productieversie
+      - name: Frontend build
+        working-directory: frontend
+        run: npm run build

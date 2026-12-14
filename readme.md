@@ -9,7 +9,6 @@ Gebruikte technologieën
 - SQL Server
 - Swagger UI
 
-
 API-stijl
 Ik heb gekozen voor controllers. Controllers ontvangen verzoeken, zoals GET, POST, PUT en DELETE.
 Ik vind controllers handig omdat ik mijn code hiermee overzichtelijk kan houden.
@@ -216,3 +215,7 @@ Ik gebruik react router om tussen verschillende pages te navigeren zonder de vol
 
 React componenten
 Ik gebruik herbruikbare componenten, props en state om mijn code overzichtelijk te houden. De formulieren voor het toevoegen en wijzigen van projecten en blogposts worden hergebruikt. Met useState houd ik gegevens, invoervelden en meldingen bij. Met useEffect haal ik gegevens op wanneer een pagina wordt geopend of wanneer de id verandert.
+
+//Hier ff toevoegen hoe project opstart dmv docker etc.
+
+http://localhost:8080/

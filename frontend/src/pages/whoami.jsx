@@ -1,40 +1,47 @@
 //importeert react hooks
 import { useState, useEffect } from 'react';
 
-//importeert de weer-api
+//importeert die weer api
 import { getWeather } from '../api/weather.js';
 
-//pagina met informatie over mij
+//page met info over mij
 export default function WhoAmI() {
 
-    //bewaart de weergegevens
+    //bewaart weergegevens
     const [weather, setWeather] = useState(null);
 
     //houdt bij of gegevens worden geladen
     const [loading, setLoading] = useState(true);
 
-    //bewaart de foutmelding
+    //bewaart foutmelding
     const [error, setError] = useState('');
 
-    //haalt weergegevens op wanneer de pagina wordt geopend
+    //haalt weergegevens op wnnr de page wordt geopend
     useEffect(() => {
 
+        //maakt mogelijk om het api verzoek te annuleren
         const controller = new AbortController();
 
+        //asynchrone functie om weergegevens op te halen
         async function loadWeather() {
             try {
+                //haalt de weergegevens op via api
                 const data = await getWeather(controller.signal);
 
+                //controleert of het verzoek niet is geannuleerd
                 if (!controller.signal.aborted) {
+                    //slaat de weergegevens op in de state
                     setWeather(data);
                 }
 
             } catch {
+                //toont een foutmelding als het ophalen mislukt
                 if (!controller.signal.aborted) {
                     setError('De gegevens konden niet worden geladen.');
                 }
 
             } finally {
+                //stopt de laadstatus wanneer het verzoek klaar is
                 if (!controller.signal.aborted) {
                     setLoading(false);
                 }
@@ -43,12 +50,12 @@ export default function WhoAmI() {
 
         loadWeather();
 
-        //annuleert het verzoek wanneer de pagina wordt verlaten
+        //annuleert het verzoek wanneer de page wordt verlaten
         return () => controller.abort();
-
+    //zorgt ervoor dat het effect bij het openen van de component wordt uitgevoerd
     }, []);
 
-    //toont de inhoud van de pagina
+    //toont de inhoud van de page
     return (
         <main className="whoami-main">
 
