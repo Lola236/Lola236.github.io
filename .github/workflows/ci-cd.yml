@@ -74,3 +74,141 @@ jobs:
       - name: Frontend build
         working-directory: frontend
         run: npm run build
+
+  publish:
+    needs: verify
+
+    #publiceert alleen als azure is ingeschakeld en de branch main is
+    if: vars.ENABLE_AZURE_DEPLOYMENT == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: azure
+
+    #geeft github toestemming om bij azure in te loggen
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      #haalt repo op
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      #meldt github actions aan bij azure
+      - name: Azure login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      #meldt aan bij azure container registry
+      - name: Login ACR
+        env:
+          ACR_NAME: ${{ vars.ACR_NAME }}
+        run: az acr login --name "$ACR_NAME"
+
+      #stelt docker buildx in
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      #bouwt en publiceert de backend-image
+      - name: Build and publish backend
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: portfolioApi/Dockerfile
+          push: true
+          platforms: linux/amd64
+          tags: ${{ vars.ACR_LOGIN_SERVER }}/portfolio-api:${{ github.sha }}
+
+      #bouwt en publiceert de frontend-image
+      - name: Build and publish frontend
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: frontend/Dockerfile
+          push: true
+          platforms: linux/amd64
+          tags: ${{ vars.ACR_LOGIN_SERVER }}/portfolio-web:${{ github.sha }}
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: azure
+
+    #geeft github toestemming om bij azure in te loggen
+    permissions:
+      contents: read
+      id-token: write
+
+    #haalt de configuratie van azure op
+    env:
+      RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+      API_APP: ${{ vars.API_APP }}
+      WEB_APP: ${{ vars.WEB_APP }}
+      ACR_LOGIN_SERVER: ${{ vars.ACR_LOGIN_SERVER }}
+
+    steps:
+      #meldt github actions aan bij azure
+      - name: Azure login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      #werkt de backend bij met de nieuwe image
+      - name: Deploy backend
+        run: |
+          set -euo pipefail
+
+          az containerapp ingress enable \
+            -g "$RESOURCE_GROUP" \
+            -n "$API_APP" \
+            --type internal \
+            --target-port 8080 \
+            --transport auto \
+            --output none
+
+          az containerapp update \
+            -g "$RESOURCE_GROUP" \
+            -n "$API_APP" \
+            --image "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA" \
+            --output none
+
+      #werkt de frontend bij met de nieuwe image
+      - name: Deploy frontend
+        run: |
+          set -euo pipefail
+
+          API_HOST=$(az containerapp show \
+            -g "$RESOURCE_GROUP" \
+            -n "$API_APP" \
+            --query properties.configuration.ingress.fqdn \
+            -o tsv)
+
+          az containerapp ingress enable \
+            -g "$RESOURCE_GROUP" \
+            -n "$WEB_APP" \
+            --type external \
+            --target-port 8080 \
+            --transport auto \
+            --output none
+
+          az containerapp update \
+            -g "$RESOURCE_GROUP" \
+            -n "$WEB_APP" \
+            --image "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA" \
+            --set-env-vars "API_ORIGIN=https://$API_HOST" \
+            --output none
+
+      #toont de publieke url van de website
+      - name: Show website URL
+        run: |
+          WEB_HOST=$(az containerapp show \
+            -g "$RESOURCE_GROUP" \
+            -n "$WEB_APP" \
+            --query properties.configuration.ingress.fqdn \
+            -o tsv)
+
+          printf 'Website: https://%s\n' "$WEB_HOST" >> "$GITHUB_STEP_SUMMARY"
