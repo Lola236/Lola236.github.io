@@ -224,8 +224,8 @@ public class ProjectsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
-                "/api/auth/register", account);
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
             Assert.Equal(
@@ -251,8 +251,8 @@ public class ProjectsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
-                "/api/auth/login", account);
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
             Assert.Equal(
@@ -262,8 +262,8 @@ public class ProjectsTests
             //Act
 
             //maakt een project aan via de API
-            var response = await client.PostAsJsonAsync(
-                "/api/projects", project);
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/projects", project);
 
             //Assert
 
@@ -388,8 +388,8 @@ public class ProjectsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
-                "/api/auth/register", account);
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
             Assert.Equal(
@@ -415,8 +415,8 @@ public class ProjectsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
-                "/api/auth/login", account);
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
             Assert.Equal(
@@ -426,8 +426,8 @@ public class ProjectsTests
             //Act
 
             //wijzigt het bestaande project via de API
-            var response = await client.PutAsJsonAsync(
-                $"/api/projects/{project.Id}", updatedProject);
+            var response = await TestFactory.Write(
+                client, HttpMethod.Put, $"/api/projects/{project.Id}", updatedProject);
 
             //Assert
 
@@ -532,8 +532,8 @@ public class ProjectsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
-                "/api/auth/register", account);
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
             Assert.Equal(
@@ -559,8 +559,8 @@ public class ProjectsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
-                "/api/auth/login", account);
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post, "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
             Assert.Equal(
@@ -570,8 +570,8 @@ public class ProjectsTests
             //Act
 
             //verwijdert het project via de API
-            var response = await client.DeleteAsync(
-                $"/api/projects/{project.Id}");
+            var response = await TestFactory.Write(
+                client, HttpMethod.Delete, $"/api/projects/{project.Id}");
 
             //Assert
 

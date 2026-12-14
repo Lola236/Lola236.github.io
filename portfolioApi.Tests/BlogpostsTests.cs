@@ -207,7 +207,8 @@ public class BlogpostsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -232,7 +233,8 @@ public class BlogpostsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
@@ -243,7 +245,8 @@ public class BlogpostsTests
             //Act
 
             //maakt een blogpost aan via de API
-            var response = await client.PostAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/blogposts", blogpost);
 
             //Assert
@@ -363,7 +366,8 @@ public class BlogpostsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -388,7 +392,8 @@ public class BlogpostsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
@@ -399,7 +404,8 @@ public class BlogpostsTests
             //Act
 
             //wijzigt de bestaande blogpost via de API
-            var response = await client.PutAsJsonAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Put,
                 $"/api/blogposts/{blogpost.Id}", updatedBlogpost);
 
             //Assert
@@ -500,7 +506,8 @@ public class BlogpostsTests
         try
         {
             //registreert een tijdelijke gebruiker
-            var registerResponse = await client.PostAsJsonAsync(
+            var registerResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/register", account);
 
             //controleert of de registratie gelukt is
@@ -525,7 +532,8 @@ public class BlogpostsTests
             Assert.True(addRole.Succeeded);
 
             //logt in als Editor
-            var loginResponse = await client.PostAsJsonAsync(
+            var loginResponse = await TestFactory.Write(
+                client, HttpMethod.Post,
                 "/api/auth/login", account);
 
             //controleert of het inloggen gelukt is
@@ -536,7 +544,8 @@ public class BlogpostsTests
             //Act
 
             //verwijdert de blogpost via de API
-            var response = await client.DeleteAsync(
+            var response = await TestFactory.Write(
+                client, HttpMethod.Delete,
                 $"/api/blogposts/{blogpost.Id}");
 
             //Assert

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Antiforgery;
 using portfolioApi.Models;
 using portfolioApi.DTOs;
 
@@ -12,14 +13,31 @@ public class AuthController : ControllerBase
 {
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
+    private readonly IAntiforgery _antiforgery;
 
-    //ontvangt identity managers via DI
+    //ontvangt identity managers en antiforgery via DI
     public AuthController(
         UserManager<User> userManager,
-        SignInManager<User> signInManager)
+        SignInManager<User> signInManager,
+        IAntiforgery antiforgery)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _antiforgery = antiforgery;
+    }
+
+    //maakt een csrf-token aan voor de frontend
+    [HttpGet("csrf")]
+    [AllowAnonymous]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult GetCsrfToken()
+    {
+        var tokens = _antiforgery.GetAndStoreTokens(HttpContext);
+
+        return Ok(new
+        {
+            token = tokens.RequestToken
+        });
     }
 
     //registreert een nieuwe gebruiker

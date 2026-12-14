@@ -220,8 +220,8 @@ public class AuthorizationTests
             //registreert en logt in als een rol nodig is
             if (role != "Geen")
             {
-                var registerResponse = await client.PostAsJsonAsync(
-                    "/api/auth/register", account);
+                var registerResponse = await TestFactory.Write(
+                    client, HttpMethod.Post, "/api/auth/register", account);
 
                 //controleert of de registratie gelukt is
                 Assert.Equal(
@@ -251,8 +251,8 @@ public class AuthorizationTests
                 }
 
                 //logt in met het tijdelijke account
-                var loginResponse = await client.PostAsJsonAsync(
-                    "/api/auth/login", account);
+                var loginResponse = await TestFactory.Write(
+                    client, HttpMethod.Post, "/api/auth/login", account);
 
                 //controleert of het inloggen gelukt is
                 Assert.Equal(
@@ -340,31 +340,32 @@ public class AuthorizationTests
                 case "POST":
                     if (route == "projects")
                     {
-                        response = await client.PostAsJsonAsync(
-                            url, projectData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Post, url, projectData);
                     }
                     else
                     {
-                        response = await client.PostAsJsonAsync(
-                            url, blogpostData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Post, url, blogpostData);
                     }
                     break;
 
                 case "PUT":
                     if (route == "projects")
                     {
-                        response = await client.PutAsJsonAsync(
-                            $"{url}/{id}", projectData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Put, $"{url}/{id}", projectData);
                     }
                     else
                     {
-                        response = await client.PutAsJsonAsync(
-                            $"{url}/{id}", blogpostData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Put, $"{url}/{id}", blogpostData);
                     }
                     break;
 
                 case "DELETE":
-                    response = await client.DeleteAsync($"{url}/{id}");
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Delete, $"{url}/{id}");
                     break;
 
                 default:

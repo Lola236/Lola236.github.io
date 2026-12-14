@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using portfolioApi.Data;
 using portfolioApi.Services;
 using portfolioApi.Models;
@@ -8,7 +9,20 @@ using portfolioApi.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 //controllers toevoegen zodat api die kan gebruiken
-builder.Services.AddControllers();
+//controleert csrf-tokens bij schrijvende verzoeken
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+
+//beveiliging tegen csrf-aanvallen
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+});
 
 //swagger toevoegen om api te testen
 //Verzamelt informatie over je endpoints.
@@ -31,6 +45,16 @@ builder.Services.AddScoped<BlogpostService>();
 builder.Services.AddIdentityApiEndpoints<User>()
     .AddRoles<IdentityRole>() //rollen toevoegen
     .AddEntityFrameworkStores<AppDbContext>();
+
+//beveiliging van authenticatiecookies
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
 
 //authenticatie toevoegen
 builder.Services.AddAuthentication();

@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
+using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace portfolioApi.Tests;
 
@@ -37,5 +39,29 @@ public class TestFactory : WebApplicationFactory<Program>
                     ["ConnectionStrings:DefaultConnection"] = connectionString
                 });
         });
+    }
+
+    //stuurt schrijvende verzoeken met een csrf-token
+    public static async Task<HttpResponseMessage> Write(
+        HttpClient client, HttpMethod method, string url,
+        object? body = null)
+    {
+        //haalt het csrf-token op
+        var csrf = await client.GetFromJsonAsync<JsonElement>(
+            "/api/auth/csrf");
+
+        //maakt het http-verzoek aan
+        using var request = new HttpRequestMessage(method, url);
+
+        //voegt het csrf-token toe aan de header
+        request.Headers.Add("X-CSRF-TOKEN",
+            csrf.GetProperty("token").GetString());
+
+        //voegt de gegevens toe als er een body aanwezig is
+        if (body is not null)
+            request.Content = JsonContent.Create(body);
+
+        //stuurt het verzoek naar de API
+        return await client.SendAsync(request);
     }
 }

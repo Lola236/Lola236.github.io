@@ -170,18 +170,19 @@ public class ErrorTests
                 case "PUT":
                     if (route == "projects")
                     {
-                        response = await client.PutAsJsonAsync(
-                            url, projectData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Put, url, projectData);
                     }
                     else
                     {
-                        response = await client.PutAsJsonAsync(
-                            url, blogpostData);
+                        response = await TestFactory.Write(
+                            client, HttpMethod.Put, url, blogpostData);
                     }
                     break;
 
                 case "DELETE":
-                    response = await client.DeleteAsync(url);
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Delete, url);
                     break;
 
                 default:
@@ -332,26 +333,26 @@ public class ErrorTests
             {
                 if (route == "projects")
                 {
-                    response = await client.PostAsJsonAsync(
-                        url, projectData);
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Post, url, projectData);
                 }
                 else
                 {
-                    response = await client.PostAsJsonAsync(
-                        url, blogpostData);
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Post, url, blogpostData);
                 }
             }
             else
             {
                 if (route == "projects")
                 {
-                    response = await client.PutAsJsonAsync(
-                        $"{url}/{id}", projectData);
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Put, $"{url}/{id}", projectData);
                 }
                 else
                 {
-                    response = await client.PutAsJsonAsync(
-                        $"{url}/{id}", blogpostData);
+                    response = await TestFactory.Write(
+                        client, HttpMethod.Put, $"{url}/{id}", blogpostData);
                 }
             }
 
@@ -457,8 +458,8 @@ public class ErrorTests
         };
 
         //registreert de gebruiker
-        var registerResponse = await client.PostAsJsonAsync(
-            "/api/auth/register", account);
+        var registerResponse = await TestFactory.Write(
+            client, HttpMethod.Post, "/api/auth/register", account);
 
         Assert.Equal(
             HttpStatusCode.OK,
@@ -482,8 +483,8 @@ public class ErrorTests
         Assert.True(addRole.Succeeded);
 
         //logt in als Editor
-        var loginResponse = await client.PostAsJsonAsync(
-            "/api/auth/login", account);
+        var loginResponse = await TestFactory.Write(
+            client, HttpMethod.Post, "/api/auth/login", account);
 
         Assert.Equal(
             HttpStatusCode.OK,
