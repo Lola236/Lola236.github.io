@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 //importeert link van react router
 import { Link } from 'react-router-dom';
 
-//importeert de api-functies
+//importeert de api functies
 import { getBlogposts, createBlogpost } from '../api/blogposts.js';
 
 //importeert de authenticatiecontext
@@ -13,19 +13,19 @@ import { useAuth } from '../auth/authcontext.jsx';
 //importeert het blogformulier
 import BlogForm from '../components/blogform.jsx';
 
-//pagina met overzicht van mijn blogs
+//page met overzicht van mijn blogs
 export default function Blog() {
 
-    //controleert of de gebruiker mag schrijven
+    //controleert of gebruiker mag schrijven
     const { canEdit } = useAuth();
 
-    //bewaart de blogposts
+    //bewaart blogposts
     const [blogposts, setBlogposts] = useState([]);
 
     //houdt bij of gegevens worden geladen
     const [loading, setLoading] = useState(true);
 
-    //bewaart de foutmelding
+    //bewaart foutmelding
     const [error, setError] = useState('');
 
     //houdt bij of het formulier zichtbaar is
@@ -34,22 +34,27 @@ export default function Blog() {
     //houdt bij of een blogpost wordt opgeslagen
     const [saving, setSaving] = useState(false);
 
-    //bewaart de succesmelding
+    //bewaart succesmelding
     const [success, setSuccess] = useState('');
 
     //bewaart fouten bij beheeracties
     const [actionError, setActionError] = useState('');
 
-    //haalt blogposts op wanneer de pagina wordt geopend
+    //haalt blogposts op wanneer page wordt geopend
     useEffect(() => {
 
+        //maakt het mogelijk om het api verzoek te annuleren
         const controller = new AbortController();
 
+        //asynchrone functie om blogposts op te halen
         async function loadBlogposts() {
             try {
+                //haalt alle blogposts op via de api
                 const data = await getBlogposts(controller.signal);
 
+                //controleert of het verzoek niet is geannuleerd
                 if (!controller.signal.aborted) {
+                    //slaat de opgehaalde blogposts op in de state
                     setBlogposts(data);
                 }
 

@@ -21,3 +21,6 @@
 **/TestResults/
 *.trx
 coverage.cobertura.xml
+
+# Lokale omgevingsvariabelen
+.env
