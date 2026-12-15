@@ -216,6 +216,170 @@ Ik gebruik react router om tussen verschillende pages te navigeren zonder de vol
 React componenten
 Ik gebruik herbruikbare componenten, props en state om mijn code overzichtelijk te houden. De formulieren voor het toevoegen en wijzigen van projecten en blogposts worden hergebruikt. Met useState houd ik gegevens, invoervelden en meldingen bij. Met useEffect haal ik gegevens op wanneer een pagina wordt geopend of wanneer de id verandert.
 
-//Hier ff toevoegen hoe project opstart dmv docker etc.
+Voor opdracht 6 heb ik mn bestaande portfoliosite uitgebreid met docker, github actions en azure. Mijn frontend en backend draaien in aparte containers. Lokaal draait mijn database ook in een container en online gebruik ik Azure sql database.
 
+Gebruikte technologieën
+- Docker
+- Docker compose
+- Nginx
+- Github actions
+- Azure container registry
+- Azure container apps
+- Azure sql database
+
+Applicatie lokaal starten
+Om mijn applicatie lokaal te starten zijn de volgende onderdelen nodig:
+- Docker desktop
+- .NET 10 SDK
+- Entity framework core CLI
+
+1. Start docker en open de terminal in de hoofdmap van het project.
+2. Maak een `.env`-bestand aan in de hoofdmap en voeg de volgende omgevingsvariabele toe:
+```env
+MSSQL_SA_PASSWORD=<eigen-sterk-wachtwoord>
+```
+3. Vervang de placeholder door een eigen sterk wachtwoord dat voldoet aan de wachtwoordvereisten van sql server.
+4. het `.env`-bestand wordt uitgesloten van git via `.gitignore`, omdat hierin het databasewachtwoord staat.
+
+Lokale database voorbereiden
+1. Bij het voor de eerste keer starten van de applicatie moeten de database migraties worden uitgevoerd.
+2. Start eerst de databasecontainer:
+powershell: docker compose up -d db
+3. Controleer of de databasecontainer de status healthy heeft:
+powershell: docker compose ps
+4. Controleer of Entity Framework Core CLI is geïnstalleerd:
+powershell: dotnet ef --version
+5. Wanneer deze nog niet is geïnstalleerd, kan deze worden geïnstalleerd met:
+powershell: dotnet tool install --global dotnet-ef --version "10.*"
+6. Stel tijdelijk de connectionstring in via PowerShell:
+powershell: $env:ConnectionStrings__DefaultConnection = Read-Host "Lokale Docker connection string" -MaskInput
+7. Gebruik de volgende connectionstring en vervang de placeholder door hetzelfde wachtwoord als in het `.env`-bestand:Server=localhost,14330;Database=PortfolioDb;User Id=sa;Password=<wachtwoord>;TrustServerCertificate=True;
+8. Voer daarna de migraties uit:
+powershell: dotnet ef database update --project portfolioApi
+Hiermee worden de database en de benodigde tabellen aangemaakt of bijgewerkt.
+9. Verwijder daarna de tijdelijke omgevingsvariabele:
+powershell: Remove-Item Env:ConnectionStrings__DefaultConnection
+
+Docker compose starten
+1. Voer vanuit de hoofdmap van het project het volgende commando uit:
+powershell: docker compose up --build -d
+Hiermee worden de Docker images gebouwd en de drie containers gestart.
+Ik heb drie services in mijn Docker Compose-bestand:
+- db: SQL Server-database.
+- api: ASP.NET Core Web API.
+- web: React-frontend met Nginx.
+2. Met het volgende commando kan ik controleren of de containers draaien:
+powershell: docker compose ps
+3. De applicatie is lokaal bereikbaar via:
 http://localhost:8080/
+
+Containers stoppen en opnieuw starten
+- Om de containers te stoppen en te verwijderen gebruik ik:
+powershell: docker compose down
+- Om de containers opnieuw aan te maken gebruik ik:
+powershell: docker compose up --build -d
+- Ik gebruik het named volume `portfolio-data` om mijn databasegegevens te bewaren. Hierdoor blijven projecten, blogposts en gebruikers behouden wanneer de containers worden verwijderd en opnieuw worden aangemaakt.
+- Ik gebruik geen `docker compose down -v`, omdat hiermee ook het databasevolume wordt verwijderd.
+- Zolang het volume behouden blijft en er geen nieuwe migraties zijn toegevoegd, hoeven de migraties niet opnieuw uitgevoerd te worden.
+
+#Lokale database openen
+De database kan worden geopend via SQL Server Management Studio met de volgende gegevens:
+- Servernaam: localhost,14330
+- Authenticatie: SQL Server Authentication
+- Gebruikersnaam: sa
+- Wachtwoord: het wachtwoord uit het `.env`-bestand
+- Database: PortfolioDb
+
+Testrollen beschikbaar maken
+- Nieuwe gebruikers kunnen zich registreren via de React-frontend. Zij krijgen automatisch de rol Gast.
+Ik gebruik drie rollen:
+- Gast: mag projecten en blogposts bekijken.
+- Editor: mag projecten en blogposts bekijken, toevoegen, aanpassen en verwijderen.
+- Admin: mag projecten en blogposts bekijken, toevoegen, aanpassen en verwijderen.
+
+- Om een gebruiker de rol Editor of Admin te geven, gebruik ik de SQL-query's die bij opdracht 4 zijn beschreven.
+- Lokaal voer ik deze query's uit op de database PortfolioDb. Online voer ik deze query's uit op de Azure - SQL Database wpfwp_database.
+- Na het aanpassen van een rol moet de gebruiker opnieuw inloggen.
+
+Azure-configuratie
+Voor mijn online applicatie gebruik ik de volgende Azure-resources:
+- Resource Group: wpfw_portfolio
+- Azure Container Registry: lolaportfolio
+- Container Apps Environment: portfolio-env 
+- Backend Container App: portfolioapi
+- Frontend Container App: portfolioweb 
+- SQL Server: wpfwopdracht 
+- SQL Database: wpfwp_database 
+
+- De connectionstring van mijn Azure SQL Database wordt opgeslagen als secret in mijn backend Container App onder de naam `sql-connection-string`.
+- De backend gebruikt de omgevingsvariabele `ConnectionStrings__DefaultConnection` om deze secret op te halen.
+- De frontend gebruikt `API_ORIGIN` om API-verzoeken via Nginx door te sturen naar de backend.
+- Voor de backend gebruik ik ook `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, zodat de backend het oorspronkelijke HTTPS-verzoek kan herkennen.
+
+Azure SQL-migraties uitvoeren
+Voor mijn online database heb ik de EF Core-migraties handmatig uitgevoerd.
+1. Stel vanuit de hoofdmap van het project tijdelijk de Azure-connectionstring in via PowerShell:
+powershell: $env:ConnectionStrings__DefaultConnection = Read-Host "Azure connection string" -MaskInput
+2. Voer daarna de migraties uit:
+powershell: dotnet ef database update --project portfolioApi
+3. Controleer welke migraties zijn uitgevoerd:
+powershell: dotnet ef migrations list --project portfolioApi
+4. Verwijder daarna de tijdelijke omgevingsvariabele:
+powershell: Remove-Item Env:ConnectionStrings__DefaultConnection
+5. Om de migraties uit te voeren moet de computer toegang hebben tot de Azure SQL Server via de firewallinstellingen.
+6. Wanneer er nieuwe migraties worden toegevoegd, moeten deze ook op de Azure SQL Database worden uitgevoerd.
+
+GitHub Actions-configuratie
+Ik gebruik de workflow `.github/workflows/ci-cd.yml` om mijn applicatie automatisch te controleren en te publiceren.
+
+Voor GitHub Actions gebruik ik de repository-secret:
+- TEST_DB_PASSWORD
+Daarnaast gebruik ik de repository-variabele:
+
+- ENABLE_AZURE_DEPLOYMENT=true
+
+In de GitHub-environment `azure` gebruik ik de volgende variabelen:
+- AZURE_CLIENT_ID
+- AZURE_TENANT_ID
+- AZURE_SUBSCRIPTION_ID
+- ACR_NAME
+- ACR_LOGIN_SERVER
+- RESOURCE_GROUP
+- API_APP
+- WEB_APP
+
+Ik gebruik een managed identity met federated credentials om GitHub Actions toegang te geven tot Azure. Hierdoor hoeft er geen permanent Azure-wachtwoord of client secret in GitHub te worden opgeslagen.
+De Container Apps gebruiken een aparte managed identity om de images uit Azure Container Registry op te halen.
+
+CI/CD-workflow
+Mijn workflow bestaat uit drie jobs:
+- Verify: voert de 67 bestaande backendtesten uit en bouwt de React-productieversie.
+- Publish: bouwt en publiceert de Docker-images naar Azure Container Registry.
+- Deploy: werkt de frontend en backend in Azure Container Apps bij.
+
+Wanneer de testen of frontend-build mislukken, wordt de applicatie niet gepubliceerd.
+Ik gebruik de commit-hash als tag voor mijn Docker-images, zodat ik kan terugvinden welke versie online draait.
+
+Beveiliging
+Mijn online applicatie maakt gebruik van HTTPS. De authenticatiecookie en CSRF-cookie zijn in productie ingesteld met Secure en HttpOnly.
+Voor schrijfverzoeken haalt mijn frontend eerst een CSRF-token op via `GET /api/auth/csrf`. Dit token wordt meegestuurd in de header `X-CSRF-TOKEN`.
+De backend controleert het token en weigert verzoeken met een ontbrekend of ongeldig token.
+Ik heb mijn bestaande automatische testen aangepast zodat deze ook een geldig CSRF-token meesturen. Alle 67 testen zijn succesvol uitgevoerd.
+Wachtwoorden, connectionstrings, cookies en tokens worden niet in de repository opgeslagen.
+
+Applicatie opnieuw publiceren
+Wanneer ik een nieuwe versie van mijn applicatie wil publiceren, voer ik de volgende stappen uit:
+1. Wijzigingen maken op mijn eigen branch.
+2. De wijzigingen committen en pushen naar GitHub.
+3. Een pull request aanmaken naar de main-branch.
+4. De pull request mergen.
+5. Controleren of de verify-, publish- en deploy-jobs succesvol zijn uitgevoerd.
+6. De online applicatie openen en de wijzigingen controleren.
+
+De workflow wordt automatisch gestart bij wijzigingen op de main-branch en kan ook handmatig worden gestart.
+Bij een nieuwe deployment blijft dezelfde Azure SQL Database in gebruik. Hierdoor blijven bestaande projecten, blogposts en gebruikers behouden.
+
+Online applicatie
+- Website: https://portfolioweb.kindfield-1635e8d0.swedencentral.azurecontainerapps.io
+- GitHub-repository: https://github.com/Lola236/Lola236.github.io
+- GitHub Actions: https://github.com/Lola236/Lola236.github.io/actions
